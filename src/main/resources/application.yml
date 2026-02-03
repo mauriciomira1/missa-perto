@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: missa-perto-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/missa_perto}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  cache:
+    type: caffeine
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:change-me-please-change-me-please-change-me}
+      expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+  osm:
+    nominatim-base-url: ${OSM_NOMINATIM_URL:https://nominatim.openstreetmap.org}
+    overpass-base-url: ${OSM_OVERPASS_URL:https://overpass-api.de}
+    user-agent: ${OSM_USER_AGENT:MissaPerto/1.0 (contact: contato@example.com)}
+    timeout-ms: ${OSM_TIMEOUT_MS:5000}
+    retry-max: ${OSM_RETRY_MAX:2}
+  cache:
+    nominatim-ttl-hours: 24
+    overpass-ttl-hours: 1
+  admin:
+    initial-email: ${ADMIN_EMAIL:admin@missaperto.local}
+    initial-password: ${ADMIN_INITIAL_PASSWORD:}
+
+logging:
+  level:
+    com.missaperto.integration.osm: INFO

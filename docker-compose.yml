@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: missa_perto
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/missa_perto
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: change-me-please-change-me-please-change-me
+      OSM_USER_AGENT: MissaPerto/1.0 (contact: contato@example.com)
+      ADMIN_EMAIL: admin@missaperto.local
+      ADMIN_INITIAL_PASSWORD: admin123
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  pg_data:
